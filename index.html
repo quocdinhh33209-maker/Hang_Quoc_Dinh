@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hàng Quốc Định | My Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #142b43;
+  --orange: #dc7950;
+  --cream: #f5f3ed;
+  --white: #ffffff;
+  --muted: #687786;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+}
+h1,h2,h3,.logo {
+  font-family: 'Space Grotesk', sans-serif;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: rgba(245,243,237,.95);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #deded8;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+}
+.logo span {
+  color: var(--orange);
+}
+.nav-links {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.nav-links a:hover {
+  color: var(--orange);
+}
+.hero {
+  min-height: 620px;
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 50px;
+  align-items: center;
+}
+.tag {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.05;
+  margin: 22px 0;
+}
+.hero h1 span {
+  color: var(--orange);
+}
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 520px;
+}
+.buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .3s;
+}
+.primary {
+  background: var(--navy);
+  color: white;
+}
+.primary:hover {
+  background: var(--orange);
+  transform: translateY(-3px);
+}
+.secondary {
+  border: 1px solid var(--navy);
+}
+.secondary:hover {
+  background: var(--navy);
+  color: white;
+}
+.hero-image {
+  position: relative;
+}
+.hero-image img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.image-note {
+  position: absolute;
+  bottom: -18px;
+  left: -20px;
+  background: var(--orange);
+  color: white;
+  padding: 17px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+section {
+  padding: 85px 8%;
+}
+.section-title {
+  margin-bottom: 35px;
+}
+.section-title small {
+  color: var(--orange);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.section-title h2 {
+  font-size: 38px;
+  margin-top: 10px;
+}
+.about {
+  background: var(--navy);
+  color: white;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+.about p {
+  color: #d5dde4;
+  line-height: 1.9;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.info {
+  padding: 20px;
+  border: 1px solid #526478;
+  border-radius: 8px;
+}
+.info small {
+  color: #aebdca;
+}
+.info h3 {
+  margin-top: 8px;
+  font-size: 17px;
+}
+.skills-grid,.project-grid,.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.skill,.project,.roadmap {
+  background: white;
+  padding: 27px;
+  border-radius: 10px;
+  border: 1px solid #e7e3da;
+  transition: .3s;
+}
+.skill:hover,.project:hover,.roadmap:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #142b4315;
+}
+.symbol {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+.skill h3,.project h3,.roadmap h3 {
+  margin-bottom: 12px;
+}
+.skill p,.project p,.roadmap p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+.subject {
+  background: #e9e5db;
+}
+.subject-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+.subject-content img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.subject-content p {
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 15px;
+}
+.highlight {
+  color: var(--orange);
+  font-weight: 700;
+}
+.project img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+.timeline {
+  border-left: 3px solid var(--orange);
+  padding-left: 25px;
+}
+.timeline-item {
+  margin-bottom: 28px;
+}
+.timeline-item h3 {
+  margin-bottom: 7px;
+}
+.timeline-item p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.music {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+.music p {
+  color: #d5dde4;
+  line-height: 1.8;
+  margin: 15px auto 25px;
+  max-width: 550px;
+}
+.music .btn {
+  background: var(--orange);
+  color: white;
+}
+.music .btn:hover {
+  background: white;
+  color: var(--navy);
+}
+.contact {
+  text-align: center;
+}
+.contact p {
+  color: var(--muted);
+  margin: 15px 0;
+}
+.contact a.email {
+  color: var(--orange);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+footer {
+  padding: 25px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  font-size: 13px;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+  }
+  .hero,.about-grid,.subject-content {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 55px;
+  }
+  .hero-image img {
+    height: 300px;
+  }
+  .skills-grid,.project-grid,.roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 65px 7%;
+  }
+  .section-title h2 {
+    font-size: 31px;
+  }
+  .image-note {
+    left: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">QUỐC ĐỊNH<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">Giới thiệu</a>
+    <a href="#skills">Bản thân</a>
+    <a href="#projects">Dự án</a>
+    <a href="#journey">Học tập</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text reveal">
+    <div class="tag">MY PERSONAL PORTFOLIO · 2026</div>
+    <h1>Xin chào,<br>mình là <span>Quốc Định.</span></h1>
+    <p>
+      Một học sinh đến từ Khánh Hòa, yêu thích khám phá thế giới
+      khoa học và công nghệ. Mình luôn mong muốn học hỏi những
+      điều mới, thử sức với các ý tưởng sáng tạo và từng bước
+      thực hiện ước mơ trở thành một kỹ sư trong tương lai.
+    </p>
+    <div class="buttons">
+      <a href="#about" class="btn primary">Khám phá bản thân ↗</a>
+      <a href="#contact" class="btn secondary">Liên hệ với mình</a>
+    </div>
+  </div>
+
+  <div class="hero-image reveal">
+    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1100"
+         alt="Không gian làm việc kỹ thuật">
+    <div class="image-note">Think · Create · Improve</div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="section-title reveal">
+    <small>01 / ABOUT ME</small>
+    <h2>Đôi nét về mình</h2>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p>
+        Mình là Hàng Quốc Định, hiện đang là học sinh THPT.
+        Mình có niềm yêu thích với những kiến thức liên quan
+        đến khoa học, máy móc và công nghệ. Đối với mình,
+        mỗi kiến thức mới đều là một cơ hội để khám phá
+        và phát triển bản thân.
+        <br><br>
+        Mình tin rằng thành công không đến từ việc biết
+        tất cả mọi thứ ngay từ đầu, mà đến từ tinh thần
+        ham học hỏi, sự kiên trì và quyết tâm hoàn thiện
+        bản thân mỗi ngày.
+      </p>
+    </div>
+    <div class="info-grid reveal">
+      <div class="info">
+        <small>HỌ VÀ TÊN</small>
+        <h3>Hàng Quốc Định</h3>
+      </div>
+      <div class="info">
+        <small>QUÊ QUÁN</small>
+        <h3>Khánh Hòa</h3>
+      </div>
+      <div class="info">
+        <small>ĐỊNH HƯỚNG</small>
+        <h3>Kỹ sư</h3>
+      </div>
+      <div class="info">
+        <small>PHƯƠNG CHÂM</small>
+        <h3>Không ngừng học hỏi</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-title reveal">
+    <small>02 / PERSONALITY</small>
+    <h2>Điểm mạnh và điểm cần cải thiện</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill reveal">
+      <div class="symbol">🧠</div>
+      <h3>Tư duy logic</h3>
+      <p>Yêu thích tìm hiểu nguyên nhân, phân tích vấn đề và suy nghĩ theo hướng có hệ thống.</p>
+    </div>
+    <div class="skill reveal">
+      <div class="symbol">⚙️</div>
+      <h3>Ham khám phá</h3>
+      <p>Thích tìm hiểu máy móc, công nghệ và cách những thiết bị quen thuộc hoạt động.</p>
+    </div>
+    <div class="skill reveal">
+      <div class="symbol">🎯</div>
+      <h3>Kiên trì</h3>
+      <p>Luôn cố gắng hoàn thành công việc và không dễ dàng bỏ cuộc khi gặp khó khăn.</p>
+    </div>
+    <div class="skill reveal">
+      <div class="symbol">🌱</div>
+      <h3>Cần cải thiện</h3>
+      <p>Rèn luyện sự tự tin khi thuyết trình và khả năng quản lý thời gian hiệu quả hơn.</p>
+    </div>
+    <div class="skill reveal">
+      <div class="symbol">🤝</div>
+      <h3>Kỹ năng hợp tác</h3>
+      <p>Học cách lắng nghe, chia sẻ ý tưởng và phối hợp với mọi người trong học tập.</p>
+    </div>
+    <div class="skill reveal">
+      <div class="symbol">💡</div>
+      <h3>Tinh thần sáng tạo</h3>
+      <p>Luôn muốn thử nghiệm những cách làm mới để giải quyết vấn đề trong cuộc sống.</p>
+    </div>
+  </div>
+</section>
+
+<section class="subject">
+  <div class="section-title reveal">
+    <small>03 / MY INTEREST</small>
+    <h2>Môn học mình yêu thích</h2>
+  </div>
+  <div class="subject-content">
+    <img class="reveal"
+      src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000"
+      alt="Khoa học và vật lý">
+    <div class="reveal">
+      <div class="tag">FAVORITE SUBJECT</div>
+      <h2 style="font-size:36px;margin-top:12px">Vật lí</h2>
+      <p>
+        Mình yêu thích môn Vật lí vì môn học giúp mình hiểu
+        rõ hơn về những hiện tượng diễn ra xung quanh.
+        Từ chuyển động, năng lượng đến điện học, mỗi bài học
+        đều mở ra những kiến thức thú vị về thế giới.
+      </p>
+      <p>
+        Mình mong muốn vận dụng kiến thức đã học vào thực tế,
+        đặc biệt là trong lĩnh vực kỹ thuật và công nghệ.
+      </p>
+      <p class="highlight">Khám phá kiến thức hôm nay – tạo nên giá trị ngày mai.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title reveal">
+    <small>04 / MY ACTIVITIES</small>
+    <h2>Hoạt động và dự án học tập</h2>
+  </div>
+  <div class="project-grid">
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1000" alt="Học tập">
+      <h3>Học tập trên lớp</h3>
+      <p>Chủ động tìm hiểu kiến thức, hoàn thành bài tập và cố gắng tiến bộ qua từng học kỳ.</p>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000" alt="Công nghệ">
+      <h3>Khám phá công nghệ</h3>
+      <p>Tìm hiểu các ứng dụng công nghệ và cách vận dụng kiến thức vào những tình huống thực tế.</p>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000" alt="Làm việc nhóm">
+      <h3>Làm việc nhóm</h3>
+      <p>Rèn luyện khả năng trao đổi, hợp tác và cùng các bạn hoàn thành nhiệm vụ học tập.</p>
+    </div>
+  </div>
+  <p style="margin-top:22px;color:#687786;font-size:13px">
+    * Hãy thay các nội dung minh họa bằng dự án, sản phẩm hoặc hoạt động thực tế mà Quốc Định đã tham gia.
+  </p>
+</section>
+
+<section id="journey" style="background:#e9e5db">
+  <div class="section-title reveal">
+    <small>05 / MY JOURNEY</small>
+    <h2>Hành trình học tập</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <h3>Hiện tại – Học tập THPT</h3>
+      <p>Tập trung củng cố kiến thức các môn học, đặc biệt là những môn liên quan đến khoa học và kỹ thuật.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Thành tích học tập</h3>
+      <p>Bổ sung điểm số, danh hiệu học sinh, giấy khen hoặc chứng chỉ nổi bật đã đạt được.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Hoạt động và trải nghiệm</h3>
+      <p>Bổ sung hoạt động ngoại khóa, cuộc thi, dự án hoặc những trải nghiệm đáng nhớ.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title reveal">
+    <small>06 / MY FUTURE</small>
+    <h2>Ước mơ trở thành kỹ sư</h2>
+  </div>
+  <div class="roadmap-grid">
+    <div class="roadmap reveal">
+      <div class="symbol">📚</div>
+      <h3>Bước 1 – Nền tảng</h3>
+      <p>Hoàn thành chương trình THPT, xây dựng nền tảng kiến thức và chuẩn bị tốt cho kỳ thi tốt nghiệp.</p>
+    </div>
+    <div class="roadmap reveal">
+      <div class="symbol">🎓</div>
+      <h3>Bước 2 – Đại học</h3>
+      <p>Phấn đấu trúng tuyển vào ngành kỹ thuật phù hợp và tích cực tham gia các hoạt động học tập.</p>
+    </div>
+    <div class="roadmap reveal">
+      <div class="symbol">🚀</div>
+      <h3>Bước 3 – Phát triển</h3>
+      <p>Không ngừng trau dồi chuyên môn, kỹ năng thực hành và tạo ra những sản phẩm có ích cho cộng đồng.</p>
+    </div>
+  </div>
+</section>
+
+<section class="music">
+  <div class="tag" style="color:#f1a17e">A LITTLE PART OF ME</div>
+  <h2 style="font-size:38px;margin-top:12px">Âm nhạc mình yêu thích 🎧</h2>
+  <p>
+    Bên cạnh học tập, âm nhạc là một phần giúp mình thư giãn,
+    cân bằng cảm xúc và có thêm năng lượng sau những giờ học.
+    Đây là một trong những lựa chọn âm nhạc mình muốn chia sẻ.
+  </p>
+  <a class="btn" href="https://Shiki.12traile.co/Lang" target="_blank" rel="noopener">
+    Nghe Shiki – Lặng ↗
+  </a>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title reveal">
+    <small>07 / CONTACT</small>
+    <h2>Kết nối với mình</h2>
+  </div>
+  <p>Cảm ơn bạn đã dành thời gian tìm hiểu portfolio của mình.</p>
+  <p>Quê quán: Khánh Hòa</p>
+  <p>Email: <a class="email" href="mailto:quocdinhh.33209@gmail.com">quocdinhh.33209@gmail.com</a></p>
+  <a class="btn primary" href="mailto:quocdinhh.33209@gmail.com">Gửi email cho mình ↗</a>
+</section>
+
+<footer>
+  © 2026 HÀNG QUỐC ĐỊNH · MY PERSONAL PORTFOLIO
+  <br><br>
+  Designed with passion and creativity.
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
